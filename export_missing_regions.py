@@ -24,6 +24,7 @@ from pathlib import Path
 from ua_outages import Fetcher, FetchError, operator
 from ua_outages.http import new_session
 from ua_outages.models import KYIV, DaySchedule, now_kyiv
+from ua_outages.providers.kirovohrad import Kirovohrad
 
 # operator id in ua_outages → (region slug in our files, region name)
 REGIONS = {
@@ -32,6 +33,19 @@ REGIONS = {
     "kirovohrad-oe": ("kirovohrad", "Кіровоградська область"),
     "volyn-oe": ("volyn", "Волинська область"),
 }
+
+# Sources to read instead of the library's defaults, main source first, then fallbacks
+SOURCE_OVERRIDES = {
+    "kirovohrad-oe": (
+        Kirovohrad("SvitloKropyvnytskyiMisto"),       # main: t.me/s/SvitloKropyvnytskyiMisto
+        Kirovohrad("SvitloOleksandriyskohoRaionu"),   # fallback
+    ),
+}
+
+# Operators that post a schedule only on days it applies: when they post nothing for today,
+# write today as "power on" for every group instead of leaving the region out. A schedule
+# posted later for the same day replaces these zeros.
+NO_POST_MEANS_NO_OUTAGES = {"kirovohrad-oe"}
 
 # How many past days to keep in each group file
 KEEP_DAYS = 7
@@ -95,21 +109,35 @@ def _hhmm(minutes: int) -> str:
 # ---------------- fetching ----------------
 
 async def fetch_operator(session, op_id: str, now: datetime) -> dict[date, DaySchedule] | None:
-    """Schedules from the operator's first source that answers (the rest are fallbacks)."""
+    """Schedules from the operator's first source that has any (the rest are fallbacks).
+
+    Returns {} when the sources answered but published nothing, None when none answered.
+    """
     op = operator(op_id)
     if op is None or not op.sources:
         log.warning("%s: no sources in ua_outages", op_id)
         return None
-    for source in op.sources:
+    answered = False
+    for source in SOURCE_OVERRIDES.get(op_id, op.sources):
         try:
             schedules = await source.fetch(Fetcher(session, source.hosts), now)
-            log.info("%s: %s → %d day(s)", op_id, source.name, len(schedules))
-            return schedules
         except FetchError as e:
             log.warning("%s: %s failed: %s", op_id, source.name, e)
+            continue
         except Exception:  # a parser bug in one region must not stop the others
             log.exception("%s: %s crashed", op_id, source.name)
-    return None
+            continue
+        answered = True
+        log.info("%s: %s → %d day(s)", op_id, source.name, len(schedules))
+        if schedules:
+            return schedules
+    if not answered:
+        return None
+    if op_id in NO_POST_MEANS_NO_OUTAGES:
+        today = now.date()
+        log.info("%s: nothing posted for today, writing it as no outages", op_id)
+        return {today: DaySchedule(today, None, dict.fromkeys(op.groups, ()))}
+    return {}
 
 
 # ---------------- writing ----------------
