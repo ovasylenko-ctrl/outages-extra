@@ -17,6 +17,7 @@ import argparse
 import asyncio
 import json
 import logging
+import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -24,6 +25,7 @@ from pathlib import Path
 from ua_outages import Fetcher, FetchError, operator
 from ua_outages.http import new_session
 from ua_outages.models import KYIV, DaySchedule, now_kyiv
+from ua_outages.providers import kirovohrad as kiro
 from ua_outages.providers.kirovohrad import Kirovohrad
 
 # operator id in ua_outages → (region slug in our files, region name)
@@ -34,11 +36,35 @@ REGIONS = {
     "volyn-oe": ("volyn", "Волинська область"),
 }
 
+# ---------------- Kirovohrad: newer post wording ----------------
+# ua_outages v0.7.0 recognises only «…"Укренерго" 30.11.2026 внесено зміни…». Since autumn 2026
+# posts start «На 30.11.2026 за розпорядженням НЕК "Укренерго" внесено зміни…». Accept both.
+kiro._DAY_RE = re.compile(
+    r"(?:Укренерго\W{0,3}\s{0,3}|\bНа\s{1,3})(\d{2})\.(\d{2})\.(\d{4})"
+    r"\s{1,3}(буде|внесено|застосування|за\s{1,3}розпорядженням)",
+    re.IGNORECASE,
+)
+
+
+class KirovohradChecked(Kirovohrad):
+    """Refuses to answer "nothing for today" when today's schedule is on the page but unreadable,
+    so a new post wording never turns into a day of zeros."""
+
+    async def fetch(self, http: Fetcher, now: datetime) -> dict[date, DaySchedule]:
+        today = now.astimezone(KYIV).date()
+        markup = (await http.get(kiro.URL.format(channel=self.channel))).text()
+        schedules = await asyncio.to_thread(kiro.parse_channel, markup)
+        schedules = {d: s for d, s in schedules.items() if today <= d <= today + timedelta(days=1)}
+        if today not in schedules and today.strftime("%d.%m.%Y") in markup and "Черга" in markup:
+            raise FetchError(f"{self.name}: today's schedule is posted but could not be read")
+        return schedules
+
+
 # Sources to read instead of the library's defaults, main source first, then fallbacks
 SOURCE_OVERRIDES = {
     "kirovohrad-oe": (
-        Kirovohrad("SvitloKropyvnytskyiMisto"),       # main: t.me/s/SvitloKropyvnytskyiMisto
-        Kirovohrad("SvitloOleksandriyskohoRaionu"),   # fallback
+        KirovohradChecked("SvitloKropyvnytskyiMisto"),       # main: t.me/s/SvitloKropyvnytskyiMisto
+        KirovohradChecked("SvitloOleksandriyskohoRaionu"),   # fallback
     ),
 }
 
@@ -114,11 +140,12 @@ async def fetch_operator(session, op_id: str, now: datetime) -> dict[date, DaySc
     Returns {} when the sources answered but published nothing, None when none answered.
     """
     op = operator(op_id)
-    if op is None or not op.sources:
+    sources = SOURCE_OVERRIDES.get(op_id) or (op.sources if op else ())
+    if op is None or not sources:
         log.warning("%s: no sources in ua_outages", op_id)
         return None
     answered = False
-    for source in SOURCE_OVERRIDES.get(op_id, op.sources):
+    for source in sources:
         try:
             schedules = await source.fetch(Fetcher(session, source.hosts), now)
         except FetchError as e:
