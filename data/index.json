@@ -14,14 +14,14 @@
    "region_name": "Кіровоградська область",
    "group": "1.1",
    "file": "kirovohrad/1.1.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "kirovohrad",
    "region_name": "Кіровоградська область",
    "group": "1.2",
    "file": "kirovohrad/1.2.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "kirovohrad",
@@ -49,7 +49,7 @@
    "region_name": "Кіровоградська область",
    "group": "3.2",
    "file": "kirovohrad/3.2.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "kirovohrad",
@@ -70,35 +70,35 @@
    "region_name": "Кіровоградська область",
    "group": "5.1",
    "file": "kirovohrad/5.1.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "kirovohrad",
    "region_name": "Кіровоградська область",
    "group": "5.2",
    "file": "kirovohrad/5.2.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "kirovohrad",
    "region_name": "Кіровоградська область",
    "group": "6.1",
    "file": "kirovohrad/6.1.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "kirovohrad",
    "region_name": "Кіровоградська область",
    "group": "6.2",
    "file": "kirovohrad/6.2.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "mykolaiv",
    "region_name": "Миколаївська область",
    "group": "1.1",
    "file": "mykolaiv/1.1.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "mykolaiv",
@@ -112,7 +112,7 @@
    "region_name": "Миколаївська область",
    "group": "2.1",
    "file": "mykolaiv/2.1.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "mykolaiv",
@@ -140,7 +140,7 @@
    "region_name": "Миколаївська область",
    "group": "4.1",
    "file": "mykolaiv/4.1.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "mykolaiv",
@@ -161,7 +161,7 @@
    "region_name": "Миколаївська область",
    "group": "5.2",
    "file": "mykolaiv/5.2.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "mykolaiv",
@@ -182,14 +182,14 @@
    "region_name": "Сумська область",
    "group": "1.1",
    "file": "sumy/1.1.json",
-   "updated_at": "2026-12-04T21:02:13+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "sumy",
    "region_name": "Сумська область",
    "group": "1.2",
    "file": "sumy/1.2.json",
-   "updated_at": "2026-12-04T21:02:13+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "sumy",
@@ -203,35 +203,35 @@
    "region_name": "Сумська область",
    "group": "2.2",
    "file": "sumy/2.2.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "sumy",
    "region_name": "Сумська область",
    "group": "3.1",
    "file": "sumy/3.1.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "sumy",
    "region_name": "Сумська область",
    "group": "3.2",
    "file": "sumy/3.2.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "sumy",
    "region_name": "Сумська область",
    "group": "4.1",
    "file": "sumy/4.1.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "sumy",
    "region_name": "Сумська область",
    "group": "4.2",
    "file": "sumy/4.2.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "sumy",
@@ -259,7 +259,7 @@
    "region_name": "Сумська область",
    "group": "6.2",
    "file": "sumy/6.2.json",
-   "updated_at": "2026-12-04T21:02:13+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "volyn",
@@ -287,14 +287,14 @@
    "region_name": "Волинська область",
    "group": "2.2",
    "file": "volyn/2.2.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "volyn",
    "region_name": "Волинська область",
    "group": "3.1",
    "file": "volyn/3.1.json",
-   "updated_at": "2026-12-05T03:46:50+02:00"
+   "updated_at": "2026-12-05T12:39:35+02:00"
   },
   {
    "region": "volyn",
